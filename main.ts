@@ -44,6 +44,12 @@ if (/[\r\n]/.test(excuse)) {
 if (excuse !== excuse.trim()) {
   throw new Error('excuse must not have leading or trailing whitespace');
 }
+// The brief also bars links and lists; a tab or a URL sneaking into a
+// future edit would read as neither one clean line nor an excuse, so
+// refuse those too rather than hand the judge a disqualified shape.
+if (/\t|https?:\/\/|www\./i.test(excuse)) {
+  throw new Error('excuse must contain no tabs or links');
+}
 
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, 'entry.txt'), excuse);
